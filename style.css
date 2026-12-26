@@ -3024,3 +3024,8 @@ body {
         pointer-events: none;
         background: linear-gradient( rgba(5, 15, 35, 0.62), rgba(8, 15, 35, 0.72) ), radial-gradient( circle at center, rgba(218, 170, 85, 0.16), transparent 70% );
     }
+@media screen and (max-width: 768px) {
+    #theatreCurtains {
+        outline: 5px solid lime !important;
+    }
+}
