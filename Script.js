@@ -20,18 +20,35 @@ const welcomeScreen = document.getElementById("welcomeScreen");
 // 2. INITIAL SCREEN
 // ==========================================
 
-window.addEventListener("load", () => {
+
+// ==========================================
+// 2. INITIAL SCREEN - MOBILE & DESKTOP FIX
+// ==========================================
+
+function initializeCampusLegacy() {
 
     letterScreen.style.display = "flex";
     openingScreen.style.display = "none";
     universityIntro.style.display = "none";
     welcomeScreen.style.display = "none";
 
+    // Reset curtains before animation
+    theatreCurtains.classList.remove("open");
+
+    // Force browser to refresh curtain position
+    void theatreCurtains.offsetWidth;
+
+    // Open curtains after a short delay
     setTimeout(() => {
         theatreCurtains.classList.add("open");
-    }, 1000);
+    }, 700);
+}
 
-});
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeCampusLegacy);
+} else {
+    initializeCampusLegacy();
+}
 
 
 // ==========================================
@@ -1112,12 +1129,12 @@ function showCreatorPage() {
 
                     <div class="profile-photo-frame">
 
-                        <img
-                            src="images/my-picture.jpeg"
-                            alt="Rimsha Mushtaq"
-                        >
+    <img
+        src="./images/Creator%20pic.jpeg"
+        alt="Rimsha Mushtaq"
+    >
 
-                    </div>
+</div>
 
                     <span class="photo-caption">
                         THE CREATOR
