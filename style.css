@@ -105,28 +105,55 @@ button {
    MOBILE CURTAIN FIX
 ========================================= */
 
+/* =========================================
+   MOBILE CURTAIN ANIMATION FIX
+========================================= */
+
+@keyframes openCurtainLeft {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes openCurtainRight {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
 @media screen and (max-width: 768px) {
 
     #theatreCurtains {
+        position: fixed;
+        inset: 0;
         width: 100%;
-        height: 100%;
+        height: 100vh;
+        display: flex;
         overflow: hidden;
+        z-index: 1000;
+        pointer-events: none;
     }
 
     .curtain {
         width: 50%;
-        min-width: 50%;
         height: 100%;
-        flex-shrink: 0;
-        transition: transform 2.8s cubic-bezier(.7, 0, .2, 1);
+        flex: 0 0 50%;
     }
 
-    #theatreCurtains.open .curtain-left {
-        transform: translateX(-100%);
+    .curtain-left {
+        animation: openCurtainLeft 2.8s cubic-bezier(.7, 0, .2, 1) 1s forwards;
     }
 
-    #theatreCurtains.open .curtain-right {
-        transform: translateX(100%);
+    .curtain-right {
+        animation: openCurtainRight 2.8s cubic-bezier(.7, 0, .2, 1) 1s forwards;
     }
 }
 
