@@ -1,10 +1,5 @@
 ﻿
 // ==========================================
-// CAMPUS LEGACY - COMPLETE JAVASCRIPT
-// ==========================================
-
-
-// ==========================================
 // 1. MAIN SCREEN ELEMENTS
 // ==========================================
 
@@ -14,13 +9,6 @@ const letterScreen = document.getElementById("letterScreen");
 const openingScreen = document.getElementById("openingScreen");
 const universityIntro = document.getElementById("universityIntro");
 const welcomeScreen = document.getElementById("welcomeScreen");
-
-
-// ==========================================
-// 2. INITIAL SCREEN
-// ==========================================
-
-
 // ==========================================
 // 2. INITIAL SCREEN - MOBILE & DESKTOP FIX
 // ==========================================
@@ -272,7 +260,7 @@ function showHOD1() {
 
                 <div class="hod-image-frame">
 
-                    <img src="images/HOD%201.jfif"
+                    <img src="images/HOD 1.jfif"
                          alt="Dr. Rana Muhammad Saleem">
 
                 </div>
@@ -337,7 +325,7 @@ function showFemaleHOD() {
 
                 <div class="hod-image-frame">
 
-                    <img src="images/Female%20HOD.jpeg"
+                    <img src="images/Female HOD.jpeg"
                          alt="Mam Sidra Habib">
 
                 </div>
@@ -809,14 +797,14 @@ function showClassPage() {
 
                 <div class="class-side-photo left-photo-one">
 
-                    <img src="images/group%20pic%201.jpeg"
+                    <img src="images/group pic 1.jpeg"
                          alt="Class Group Photo 1">
 
                 </div>
 
                 <div class="class-side-photo left-photo-two">
 
-                    <img src="images/group%20pic%202.jpeg"
+                    <img src="images/group pic 2.jpeg"
                          alt="Class Group Photo 2">
 
                 </div>
@@ -864,14 +852,14 @@ function showClassPage() {
 
                 <div class="class-side-photo right-photo-one">
 
-                    <img src="images/group%20pic%203.jpeg"
+                    <img src="images/group pic 3.jpeg"
                          alt="Class Group Photo 3">
 
                 </div>
 
                 <div class="class-side-photo right-photo-two">
 
-                    <img src="images/group%20photo.jpeg"
+                    <img src="images/group photo.jpeg"
                          alt="Class Group Photo 4">
 
                 </div>
@@ -952,28 +940,28 @@ function showClassMemories() {
 
                 <div class="memory-photo">
 
-                    <img src="images/group%20pic%201.jpeg"
+                    <img src="images/group pic 1.jpeg"
                          alt="Class Group Photo 1">
 
                 </div>
 
                 <div class="memory-photo memory-main-photo">
 
-                    <img src="images/group%20pic%202.jpeg"
+                    <img src="images/group pic 2.jpeg"
                          alt="Class Group Photo 2">
 
                 </div>
 
                 <div class="memory-photo">
 
-                    <img src="images/group%20pic%203.jpeg"
+                    <img src="images/group pic 3.jpeg"
                          alt="Class Group Photo 3">
 
                 </div>
 
                 <div class="memory-photo">
 
-                    <img src="images/group%20photo.jpeg"
+                    <img src="images/group photo.jpeg"
                          alt="Class Group Photo 4">
 
                 </div>
@@ -1002,7 +990,7 @@ function showFinalPicture() {
         <section class="final-picture-page">
 
             <img
-                src="images/final%20pic.jpeg"
+                src="images/final pic.jpeg"
                 alt="Our Final Class Picture"
                 class="final-full-image"
             >
@@ -1130,7 +1118,7 @@ function showCreatorPage() {
                     <div class="profile-photo-frame">
 
     <img
-        src="./images/Creator%20pic.jpeg"
+        src="images/Creator pic.jpeg"
         alt="Rimsha Mushtaq"
     >
 
@@ -1355,5 +1343,47 @@ function showSystemAlert() {
         continueToClass();
 
     });
-
 }
+window.addEventListener("load", function () {
+
+    const btn = document.createElement("button");
+
+    btn.innerHTML = "&#10094; BACK";
+
+    btn.style.cssText = `
+        position:fixed;
+        top:20px;
+        left:20px;
+        z-index:999999;
+        background:#071426;
+        color:#f4d58a;
+        border:2px solid #d6b56d;
+        padding:12px 22px;
+        border-radius:30px;
+        cursor:pointer;
+    `;
+
+    btn.onclick = function () {
+        const screens = [
+            "welcomeScreen",
+            "universityIntro",
+            "openingScreen",
+            "letterScreen"
+        ];
+
+        for (let i = 0; i < screens.length; i++) {
+            const screen = document.getElementById(screens[i]);
+
+            if (screen && getComputedStyle(screen).display !== "none") {
+                if (i < screens.length - 1) {
+                    screen.style.display = "none";
+                    document.getElementById(screens[i + 1]).style.display = "flex";
+                }
+                break;
+            }
+        }
+    };
+
+    document.body.appendChild(btn);
+
+});
